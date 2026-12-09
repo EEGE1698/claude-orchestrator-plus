@@ -1,0 +1,46 @@
+# models.yaml — Gemini 模型 + 時限 + 降級設定
+
+# Gemini 模型 (v6.10: 升級到 3.5 Flash, 更快更強)
+gemini_model: gemini-3.5-flash
+
+# v6.10: 監工判定不符預期時, 最多自動重做幾次 (避免無限重做)
+max_reexecute_rounds: 3
+
+# v6.11: Hermes 整理在凌晨 2 點自動跑 (時間寫在 bot.py NIGHTLY_HOUR)
+#        手動可用 /整理 指令; 啟動時若今天該跑沒跑會補跑
+
+# 單輪 Claude 執行 timeout (秒). 預設 1200 = 20 分鐘
+claude_round_timeout_seconds: 1200
+
+# 整個任務硬上限 (秒). 預設 6 小時 = 21600 秒
+task_hard_limit_seconds: 21600
+
+# 同一任務內最多反問使用者幾次
+max_user_questions_per_task: 9
+
+# 記憶檔超過多少字觸發壓縮
+memory_compaction_threshold: 8000
+
+# Gemini 重試延遲序列 (秒)
+gemini_retry_delays_seconds:
+  - 5
+  - 10
+  - 20
+
+# Gemini 全部重試失敗後切到 Claude 降級模式
+degrade_to_claude_on_gemini_failure: true
+
+# 降級模式下 Claude 自己跑的 timeout (秒)
+claude_degraded_timeout_seconds: 1800
+
+# === v6.4 新增 ===
+# 並行 hedge: Gemini 跟 Claude 同時啟動, Claude 延遲 N 秒給 Gemini 分類器搶先取消
+# 0 = 真正同時, 不省 Claude 額度
+# 5~10 = 推薦, Gemini 分類器通常 3-5 秒, 給它機會搶先取消 KNOWLEDGE/ASK_USER
+claude_hedge_delay_seconds: 10
+
+# Hermes 訓練資料寫入目錄 (.env 可覆蓋這個)
+# md 格式, 一個任務一個檔案, 包含完整對話脈絡
+# Hermes 訓練資料目錄. 留空 = 用專案內的 training\ 資料夾 (v6.12 新結構)
+# 若要寫到別處 (例如舊的 C:\Users\User\hermes\training) 才填路徑
+hermes_training_dir:

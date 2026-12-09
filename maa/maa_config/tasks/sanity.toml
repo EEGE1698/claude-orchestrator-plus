@@ -1,0 +1,13 @@
+# 純刷理智 —— 放到 %APPDATA%\maa\config\tasks\sanity.toml
+# 執行：maa run sanity
+#
+# 只刷理智，不做日常。適合白天理智滿了、遠端從 Discord 戳一下清掉。
+# 想指定關卡和次數的話用 bot 的 /方舟 打 <關卡> <次數>，那條走 maa fight，更彈性。
+
+[[tasks]]
+name = "刷理智"
+type = "Fight"
+params = { stage = "", medicine = 0, stone = 0, report_to_penguin = false }
+# stage = ""        → 刷「上次選的關卡」，最省事
+# medicine = 0      → 不吃理智藥。要吃就改數字，例如 medicine = 4
+# stone = 0         → 不碎石。強烈建議永遠保持 0，碎石是不可逆的

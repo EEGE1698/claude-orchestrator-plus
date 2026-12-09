@@ -1,0 +1,31 @@
+# 肉鴿（集成戰略）—— 放到 %APPDATA%\maa\config\tasks\rogue.toml
+# 執行：maa run rogue
+#
+# theme 可選：Phantom（傀影）/ Mizuki（水月）/ Sami（薩米）
+#             Sarkaz（薩卡茲）/ JieGarden（界園）
+#
+# mode 是最重要的參數，決定 MAA 的行為模式：
+#   0 = 刷等級／通關     打到不能再打為止。要練度、要通關獎勵選這個。
+#   1 = 刷源石錠         投資完就主動退出，不冒險。掛機最穩、最不虧。
+#   2 = 兼顧             先投資，還有餘力就繼續打。
+#   3 = 開發             只探索不戰鬥。
+#   5 = 深入調查         打深層，適合已經有隊伍的。
+#
+# ⚠️ mode 0 / 2 / 5 才會真的打仗，也才吃得到你自訂的 autopilot 戰術腳本。
+#    mode 1 幾乎不打，寫再好的戰術也用不上。
+
+[[tasks]]
+name = "肉鴿"
+type = "Roguelike"
+params = { theme = "JieGarden", mode = 1, starts_count = 999, difficulty = 0, investment_enabled = true, investments_count = 999, stop_when_investment_full = true, squad = "指揮分隊", roles = "取長補短", core_char = "", use_support = false, use_nonfriend_support = false, refresh_trader_with_dice = false }
+
+# ── 想「認真打」而不是掛投資，把上面那段註解掉、改用下面這段 ──
+#
+# [[tasks]]
+# name = "肉鴿-實戰"
+# type = "Roguelike"
+# params = { theme = "JieGarden", mode = 0, starts_count = 5, difficulty = 3, investment_enabled = true, stop_when_investment_full = false, squad = "突擊戰術分隊", roles = "取長補短", core_char = "" }
+#
+# difficulty：0 起，數字越大越難。先從 0～3 試，穩了再往上加。
+# starts_count：最多開幾局。掛機跑一晚可以設大一點。
+# squad / roles 用「繁中服遊戲內顯示的名稱」，字要完全一樣，錯一個字就認不出來。

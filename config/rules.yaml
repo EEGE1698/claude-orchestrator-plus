@@ -1,0 +1,69 @@
+# rules.yaml — 規則設定
+
+dangerous_patterns:
+  # Linux / macOS 風格
+  - 'rm\s+-rf'
+  - 'rm\s+-r\s+-f'
+  - 'mkfs\b'
+  - 'dd\s+if=.*of=/dev/'
+
+  # PowerShell
+  - 'Remove-Item\s+.*-Recurse'
+  - 'Remove-Item\s+.*-Force'
+
+  # CMD
+  - 'del\s+/s'
+  - 'del\s+/f'
+  - 'rmdir\s+/s'
+  - 'rd\s+/s'
+
+  # 磁碟
+  - 'format\s+[A-Za-z]:'
+  - 'diskpart\b'
+
+  # 系統設定
+  - 'reg\s+delete\b'
+  - 'Registry::HKEY'
+  - 'bcdedit\b'
+  - 'sfc\s+/scannow'
+
+  # 帳號 / 開關機
+  - 'net\s+user\s+.*\s+/delete'
+  - 'shutdown\s+(/r|/s|-r|-s)'
+  - 'Restart-Computer\b'
+  - 'Stop-Computer\b'
+
+# === v6.4 新增: 需要系統管理員權限的指令 ===
+# 偵測到這些 -> @ 使用者並請求授權
+admin_required_patterns:
+  - 'Start-Process\s+.*-Verb\s+RunAs'
+  - 'runas\s+/user:Administrator'
+  - 'sudo\s+'           # 萬一 Claude 用錯指令
+  - 'choco\s+install'   # Chocolatey 安裝
+  - 'winget\s+install.*--scope\s+machine'  # winget 全機安裝
+  - 'New-Service\b'
+  - 'Set-Service\b'
+  - 'Restart-Service\b'
+  - 'Stop-Service\b'
+  - 'Start-Service\b'
+  - 'sc\s+(create|delete|config)'
+  - 'taskschd\b'
+  - 'schtasks\s+/create'
+  - 'netsh\s+'
+  - 'New-NetFirewallRule\b'
+  - 'Set-NetFirewallRule\b'
+  - 'Set-ExecutionPolicy\b'
+  - 'gpedit\b'
+
+ask_triggers:
+  irreversible: true
+  unclear_goal: true
+  admin_required: true
+
+auto_decide_categories:
+  - 取名命名 (專案名、檔名、變數名)
+  - 程式套件選擇
+  - 檔案放置位置
+  - 程式碼風格
+  - 流程順序
+  - 預設值選擇

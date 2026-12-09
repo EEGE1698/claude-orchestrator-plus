@@ -1,0 +1,37 @@
+# MAA 連線設定 —— 繁中服 + MuMu 模擬器 12
+#
+# 放到：  %APPDATA%\maa\config\profiles\default.toml
+# 確認路徑：maa dir config
+#
+# ⚠️ 兩個要自己核對的值（你 MAA GUI 已經跑得起來，直接照抄它的設定最保險）：
+#    1. global_resource —— 繁中服的資源名。到你的 MAA 安裝目錄看
+#         <MAA>\resource\global\    底下有哪幾個資料夾，用完全一致的名字。
+#       常見是 txwy（繁中服代理商 txwy.tw）。若那個資料夾叫別的名字，改成那個。
+#    2. address —— MuMu 的 ADB 埠。實例 0 預設 16384。
+#       模擬器選單 →「問題診斷」可以看到實際埠號。多開時每個實例 +32。
+
+[connection]
+adb_path = "C:/Program Files/Netease/MuMuPlayer-12.0/shell/adb.exe"
+address  = "127.0.0.1:16384"
+# preset 目前只有 MuMuPro（macOS 版），Windows 的 MuMu 12 不要設 preset，
+# 直接給 address 就好。
+
+[resource]
+# 繁中服。若你的 resource\global\ 底下不是這個名字，改成實際的。
+global_resource = "txwy"
+# 開著才能吃 MAA 資源倉庫的熱更新（新活動關卡當天就能用）
+user_resource = true
+
+[instance_options]
+# MaaTouch 是目前最穩的輸入方式：比 ADB 快很多，比 MiniTouch 相容性好。
+# 可選值：ADB / MiniTouch / MaaTouch / MacPlayTools
+touch_mode = "MaaTouch"
+# 部署幹員時要不要暫停。false = 不暫停，比較快；
+# 機器慢或常常放錯位置的話改 true。
+deployment_with_pause = false
+
+[static_options]
+# GPU OCR。有獨顯就開，辨識明顯變快。設成 GPU 裝置編號，通常是 0。
+# 沒獨顯或會出問題就把這兩行註解掉。
+cpu_ocr = false
+gpu_ocr = 0

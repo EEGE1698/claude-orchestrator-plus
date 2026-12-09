@@ -1,0 +1,60 @@
+# 一鍵全日常 —— 放到 %APPDATA%\maa\config\tasks\daily.toml
+# 執行：maa run daily
+#
+# 順序：開遊戲 → 領獎勵 → 公招 → 基建換班 → 刷理智 → 信用商店 → 關遊戲
+# 順序有講究：先領獎勵拿到理智藥，再去刷理智，才不會白跑一趟。
+
+[[tasks]]
+name = "啟動遊戲"
+type = "StartUp"
+params = { client_type = "txwy", start_game_enabled = true }
+
+# ─────────────────────────────────────────────── 領取日常/週常獎勵
+[[tasks]]
+name = "領取獎勵"
+type = "Award"
+params = { award = true, mail = true, recruit = true, orundum = true, specialaccess = true }
+
+# ─────────────────────────────────────────────── 公開招募
+[[tasks]]
+name = "公開招募"
+type = "Recruit"
+params = { refresh = true, select = [4, 5, 6], confirm = [3, 4, 5, 6], times = 4, expedite = false, skip_robot = true }
+
+# ─────────────────────────────────────────────── 基建換班
+[[tasks]]
+name = "基建換班"
+type = "Infrast"
+params = { mode = 0, facility = ["Mfg", "Trade", "Power", "Control", "Reception", "Office", "Dorm"], drones = "Money", threshold = 0.3, replenish = true }
+
+# ─────────────────────────────────────────────── 刷理智
+# 用 variants 依時段換關卡：白天刷經驗書、晚上刷龍門幣。
+# 想固定一個關卡的話，把 variants 整段刪掉、直接在 params 寫 stage。
+[[tasks]]
+name = "刷理智"
+type = "Fight"
+strategy = "first"
+params = { medicine = 0, stone = 0, report_to_penguin = false }
+
+  [[tasks.variants]]
+  condition = { type = "Time", start = "04:00:00", end = "18:00:00" }
+  params = { stage = "LS-6" }        # 經驗書
+
+  [[tasks.variants]]
+  condition = { type = "Time", start = "18:00:00", end = "04:00:00" }
+  params = { stage = "CE-6" }        # 龍門幣
+
+  # 沒有條件符合時的保底：刷當前活動 / 上次關卡
+  [[tasks.variants]]
+  params = { stage = "" }
+
+# ─────────────────────────────────────────────── 信用商店
+[[tasks]]
+name = "信用商店"
+type = "Mall"
+params = { shopping = true, buy_first = ["招聘許可", "龍門幣"], blacklist = ["碳", "家具", "加急許可證"], force_shopping_if_credit_full = true }
+
+# ─────────────────────────────────────────────── 收工
+[[tasks]]
+name = "關閉遊戲"
+type = "CloseDown"

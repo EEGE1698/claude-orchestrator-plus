@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.db
+*.jsonl
+training/
+*.exe
+
+# 個人資料與執行時產物（不要提交）
+.env
+personal/
+logs/
+state/
+*.log
